@@ -19,9 +19,11 @@ Bird's weather.
 | `L.O.R.E-Harbour` | `https://github.com/hybertius/L.O.R.E-Harbour` | `main` | `2092bb4b` | 145 | 842K |
 | `Acta-Diurna` | `https://github.com/hybertius/Acta-Diurna` | `master` | `f00a46a2` | 158 | 34M |
 | `Acta-Diurnas` | `https://github.com/hybertius/Acta-Diurnas` | `master` | `0890c33e` | 156 | 34M |
-| `Acta-Three` | `https://github.com/hybertius/Acta-Three` | `master` | `91e6f2c7` | 161 | 34M |
+| `Acta-Three` | `https://github.com/hybertius/Acta-Three` | `master` | `aaa255bb` | 161 | 34M |
 
-1070 files, about 145M total, taken 2026-12-28 after the Harbour push.
+1070 files across the seven exports, about 145M, re-exported 2026-12-28 after
+Acta-Three `aaa255b`. The repository adds `packaging/Lore-Rill.iss`, the three
+winget manifests under `packaging/winget/`, this file, and `.gitignore`.
 
 ## How it was made
 
@@ -65,9 +67,31 @@ statements are superseded in the live repos. Treat this tree as a museum shelf:
 read from it, do not edit into it, and never take its statements about current
 state as fresh.
 
-## Next
+## Packaged — release, installer, manifest
 
-This bundle is the artifact layer. Next: a GitHub Release carrying its zip and
-digest, then the Inno Setup wrapper installer (installed 2026-12-28), then the
-WinGet manifest. Acceptance test, unchanged: **uninstall the door, verify the
-room stands.**
+- **Release:** `https://github.com/hybertius/Lore-Rill/releases/tag/v2026.12.28`,
+  title `Lore-Rill`.
+- **Asset:** `Lore-Rill-Setup-2026.12.28.exe`, built with Inno Setup 6.7.3 from
+  `packaging/Lore-Rill.iss`. Installs files only to `%APPDATA%\Lore-Rill`,
+  per-user, no UAC, no MCP registration, no config edits; uninstall removes only
+  what it installed.
+- **sha256:** `391c546f434711e6dadbe354f7eb747ff0489f7d4888fdb1ef2156ce0bd34c0d`
+- **Manifest:** the three files under `packaging/winget/` (`Hybertius.Lore-Rill`,
+  version `2026.12.28`, `InstallerType: inno`, `Scope: user`). Hand-written because
+  `wingetcreate` refuses a non-interactive terminal. `winget validate` reported
+  success; `winget install --manifest .` downloaded the release asset, verified the
+  hash and installed; the uninstall test removed the whole tree, its directories
+  included.
+- **This is the second cut of the same version.** The first build exported
+  Acta-Three at `91e6f2c7`, whose `AGENTS.md` still described the local push
+  guard's internals — its file, its set names, its literal permission tokens, and
+  one line that worked against the scan. That text was withdrawn upstream in
+  `aaa255b`, so the release asset was rebuilt from the corrected export rather
+  than left publishing what had just been unpublished. The old asset's digest was
+  `4e6da97db28b0c7f05c90b029b0b69d166b79d9cfa365354343123bb34d15a63`.
+- **The package is not signed — yet.** That is Sloth's choice, stated in the
+  release text. Windows will prompt on first run because there is no signature and
+  no download history; the prompt is the unsigned state, not tampering.
+
+Acceptance test, unchanged: **uninstall the door, verify the room stands.**
+The `microsoft/winget-pkgs` catalog submission stays a separate keeper decision.
