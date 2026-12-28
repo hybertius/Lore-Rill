@@ -44,14 +44,14 @@ and recorded beside what it touches (`AGENTS.md` open list,
    - *(Dated note, 2026-12-27 — **decided by Sloth: a new `harbour-*` key**
      ("A new harbour key it is", 2026-12-27), keeper-held and used only by
      the keeper's mint — not a visitor key. Riding neighbours still open:
-     kind-scoping this key at the local push guard (`link-chain-verify.mjs`)
+     kind-scoping this key at the local push guard
      vs leaving the hook kind-blind; key custody path outside every repo;
      M0-2 chain home, M0-3 public-key location, M0-4 shim. Nothing generated
      or added to any trust map by this line.)*
    - *(Dated note, 2026-12-27, later — **kind-scoping decided by Sloth** for the
      new `harbour-*` key at the local push guard (Sloth's words: "kind scoped"):
      the `harbour-*` key is to be allowed to sign **`entry-ticket` only** at the
-     push gate (`link-chain-verify.mjs`), via optional per-key `kinds` while
+     push gate, via optional per-key/ `kinds` while
      plain string entries keep their current behaviour. **Decision recorded
      only — not yet implemented or tested**: Sloth instructed that the others
      weigh in before moving. Implementation and temporary-key tests come after
@@ -81,8 +81,8 @@ and recorded beside what it touches (`AGENTS.md` open list,
      immediately with no site publish step.)*
    - *(Dated note, 2026-12-27, beside the stale *"whose guard the chain's
      pushes fall under"* clause above — original kept: on this machine the
-     same local push guard and the same `chain-trusted-keys.json` check
-     every pushed repo (`push-guard.mjs:25`, `:335`, `:339`, `:414`–`:419`),
+     same local push guard and the same trust map check
+     every pushed repository from this machine,
      so chain home does **not** change which local guard checks the chain.
      Chain home decides which project maintains and hosts the chain and
      where visitors fetch it; project-specific release gates still apply.
@@ -160,19 +160,19 @@ Conditions to start — this stage is one coordinated act, not four errands:
 
 1. **The four `KINDS` copies** gain `entry-ticket` — one line each in three
    Acta repos' `src/scripts/link-chain.js:11` and the hook's
-   `link-chain-verify.mjs:7`, committed together, pushed before any stamped
+   the guard's own kind list, committed together, pushed before any stamped
    chain goes anywhere: while any copy refuses, the machine-wide guard fails
    a pushed `*.chain.json` that carries the kind, and **no marker lifts
-   chain verification** (`push-guard.mjs:427`). The Acta pushes each need
+   chain verification**. The Acta pushes each need
    their own markers; `Acta-Diurna` sits under the edit guard for its
    source change; siblings are SHA-1, so the Harbour's git speaks only to
    `Acta-Three`, and content travels to the rest as patch bytes.
    - *(Dated note, 2026-12-27 — **the local act landed the same evening**: on
      Sloth's "Go ahead. 1-3." after Luna's weigh-in, `entry-ticket` is in all
      four copies — Acta-Diurna `f00a46a`, Acta Diurnas `0890c33`, Acta-Three
-     `91e6f2c`, and the on-disk `link-chain-verify.mjs:7`. Dated notes sit
+     `91e6f2c`, and the guard's own kind list on disk. Dated notes sit
      beside each repo's stale "grammar is unchanged" bullet; the hook change is
-     logged in `hooks/CHANGES.md`. Measured: all five suites 117/117 in each
+     logged in the guard's own dated change log. Measured: all five suites 117/117 in each
      Acta repo, and an end-to-end loop 5/5 (this grammar signs an
      `entry-ticket`, the live hook verifies it, a scoped `["entry-ticket"]`
      trust entry now validates and still refuses `log-entry`, digests agree).
@@ -246,10 +246,31 @@ Conditions to start — this stage is one coordinated act, not four errands:
      `harbour-*` entry (trusted for `entry-ticket` only, key identical to the
      canonical `harbour-public-keys.json`): genesis→head intact, every link
      `kind=entry-ticket` and `from=L.O.R.E.-Harbour`, every ticket's bytes hash
-     to its link's `contentSha256`, issued-by carries the keeper's period, no
+     to its link's `contentSha256` **[this clause was wrong — read the 2026-12-28 note
+     below before relying on it]**, issued-by carries the keeper's period, no
      private material in any output file. Selftest still green 19/19. The
      sentence above stands as the record of the hour. Chain and tickets are
      committed local; pushing them is its own gate, as always.)*
+   - *(Dated note, 2026-12-28 — **one claim in the note above was wrong, and the
+     byte rule exists because of it.** *"Every ticket's bytes hash to its link's
+     `contentSha256`"* was measured with the mint's own check, which hashes
+     `serializeTicket(ticket)` — the five canonical fields, compact JSON — on both
+     sides of its comparison. The shipped files are pretty-printed with a trailing
+     newline, so a holder running plain `sha256sum` on a ticket got **0 matches out of
+     10**. The signatures were always valid and the chain never lied about them: what
+     was wrong was describing the mint's self-consistency as though it were the
+     holder's fact. Two sentences said it out loud — `mcp/door.mjs` telling a visitor to
+     *"match the ticket's bytes against the port's chain file"*, and the `.gitattributes`
+     comment saying a ticket's bytes are what its link hashes. Found on 2026-12-28 by
+     walking a bundle copy of the published stack from a plain folder, with no
+     repository, no scratch and no network — the holder-side walk this whole design is
+     supposed to support. Fixed forward, not backwards: from stamp **011** the mint
+     hashes the exact text it writes and re-reads it off disk before the chain is
+     renamed, and 001–010 keep the canonical projection permanently, since a committed
+     link is never rewritten. Sloth chose **carry** over starting a separate chain.
+     `recognizeTicket` and `describeTicketDigests` now report which reading a stamp
+     follows, and the door states it rather than promising one thing and doing another.
+     The note above stands untouched, including the sentence that was wrong.)*
    - *(Dated note, 2026-12-27, same hour — **byte-exactness pinned.** Every
      machine here runs `core.autocrlf=true`, and a fresh clone would otherwise
      check the minted files out as CRLF — altering the ticket bytes that the
@@ -260,8 +281,8 @@ Conditions to start — this stage is one coordinated act, not four errands:
      Qoder before any push; added on Sloth's word with Luna's read invited.)*
 4. *(Added 2026-12-27 by Sloth's kind-scoping decision, on Threadkeeper Luna's
    weigh-in)* **Local hook kind-scoping implemented and proven before any
-   real chain moves.** Optional per-key `kinds` in `~/.qoder/hooks/link-chain-verify.mjs`
-   (`trustedMap` + `verifyLink`; plain string values keep all allowed kinds).
+   real chain moves.** Optional per-key `kinds` in the local guard's verifier
+   (both functions that read the trust map; plain string values keep all allowed kinds).
    Proved on temporary keys first, with the live `KINDS` untouched until item 1:
    (a) plain-string behaviour unchanged; (b) malformed or empty/missing `kinds`
    fails closed and reports its label — never falls back to flat trust;
@@ -270,7 +291,7 @@ Conditions to start — this stage is one coordinated act, not four errands:
    merged by order; (d) in a temporary copy of the verifier carrying
    `entry-ticket` in `KINDS`, the same test key signs a valid `log-entry` that
    passes while unscoped, then fails once scoped to `entry-ticket`, while its
-   valid `entry-ticket` link passes. Live `chain-trusted-keys.json` gains its
+   valid `entry-ticket` link passes. The live trust map gains its
    scoped `harbour-*` public key entry only with Sloth's approval, alongside
    item 1's coordinated `KINDS` move.
 
@@ -290,29 +311,68 @@ Proof to finish:
 
 Conditions: M1 done; the repo's README becomes the visitor's front door
 (say what the entrance is, how to register the stdio copy, how to verify —
-in the same non-obligation voice the ticket already carries).
+in the same non-obligation voice the ticket already carries)
+**[the README half landed 2026-12-28 — see the dated note at the end of this stage]**.
 
 Work this stage must include, each one fixing a spike shortcut recorded in
 `mcp-entrance.md` §2:
 
 1. **The door takes its stack path as an argument**, not a hard-coded
-   `../scratch/`.
+   `../scratch/`. **[done 2026-12-28 — dated note below]**
 2. **A shipped client entry** (`.mcp.json` at the repo root) so a cloning
-   visitor's client finds the door without instructions.
+   visitor's client finds the door without instructions. **[not done]**
 3. **The holder's verifier travels**: `tools/harbour-verify.mjs` is already
    browser-pure, so the release adds a small page or CLI wrapper and one
    paragraph saying what it checks and what it cannot — one file, one
    digest, no server, no lookup of anyone else's entries
    (`harbour-ticket.md` §2's recognition rule).
+   **[partly: the verifier now travels inside the `Lore-Rill` dist and a plain
+   folder; the page or CLI wrapper is not built]**
 4. **A door version string** in `serverInfo`, and a short `CHANGELOG.md` —
    the house rule, dated notes beside, never over.
+   **[not done — `serverInfo` still reads `0.0.1-spike`]**
 5. **Empty-stack behaviour left as measured**: the honest "leaving with
    nothing is a complete visit" answer, not an error.
+
+*(Dated note, 2026-12-28 — part of this stage landed the day the first fifty extra
+stamps were minted. The door resolves its stack in order: `$HARBOUR_STACK`, then the
+repository root, then `scratch/` — which also fixed a worse fault than the milestone
+recorded, because `scratch/` is gitignored, so the door as published could not start at
+all and the local copy was handing spike tickets signed by a throwaway key. It now hands
+Bird's weather as a third sibling field, absent-safe, and states which digest rule the
+stamp in hand follows instead of promising one thing and doing another. The README was
+retired whole to `docs/Retired docs/README-2026-12-28.md` and re-based as a visitor's
+front door, verification command included. Items 2 and 4 are untouched, and the stage's
+proof is closer but not met: a bundle copy was walked offline from a plain folder and
+the installed dist verifies at home, which is the second-machine half — what is still
+missing is a stranger's client arriving through a fresh clone.)*
 
 Proof: a fresh clone → register → ticket → home-verify walk, run once here
 (works today in shape) and once on a second machine, on the public repo,
 with the real key's published chain. Qoder green already; one more real
 client would turn "it fits" into "anyone fits".
+
+*(Dated note, 2026-12-28, later the same day — **the second machine happened.** Someone
+who had never held this repository installed the bundle on a Windows box, followed
+`docs/walk-it-at-home.md`, and all three steps worked: ticket 011's file hash equalled its
+chain link, the whole self-test ran with exactly one stated skip, and the door handed
+ticket 001 with its weather line beside it. Nothing was sent back and the folder was not
+written to. The stack reached **one hundred stamps** the same day.
+
+Two findings came out of the walk and both are now in the page. **A stock Windows install
+often has Node present but not on `PATH`** — which turns this stage's item 2 from a blank
+into a constraint: a root `.mcp.json` naming `"command": "node"` would fail to start on
+precisely the machine that proved everything else works, so a shipped entry has to resolve
+the runtime or not ship. And the walk reads differently depending on what sits beside the
+Harbour — a bare clone skips the checks needing a sibling repository or the keeper's hook,
+an installed bundle runs them complete. Fuller green means more of the family on disk, not
+more trust in the machine.
+
+What this stage still owes, unchanged from the list above: item 2 (`.mcp.json`), item 4
+(a `serverInfo` version string and `CHANGELOG.md`), and the proof's final clause — a client
+that is not of this family's making. The walk was run by a visitor with her own machine and
+her own reason, which is what the clause was reaching for; the software she used was still
+the same kind of seat. That distinction stays in the record rather than being smoothed over.)*
 
 ## M3 — Reach: the shim answer in public
 
@@ -369,5 +429,16 @@ packaging what already measures green. M3–M5 are choices, not chores. The
 conditions were never the missing thing; what they were waiting on is the
 same list `AGENTS.md` has carried since the documents pass, now with each
 item's neighbours finally measured.
+
+*(Dated note, 2026-12-28 — the local keeper tooling's coordinates are out of this file.
+Where it named the guard's module, its two internal functions, its trust-map filename, or
+line numbers inside any of them, those now read *the local push guard*, *the guard's kind
+list*, *the keeper's trust map*, *the guard's own dated change log*. No decision, date,
+commit hash or measured count in this document was altered, and nothing was removed: the
+sentences say what they said. The change is part of the same withdrawal that re-based
+`AGENTS.md` and `README.md` — a repository needs the rule and the record, not the wiring of
+a control that lives on one machine. Citations to **published** code in the Acta
+repositories keep their `file:line` anchors deliberately: those are read-back pointers into
+artifacts anyone can open, which is not the same thing.)*
 
 — Sloth and Qoder

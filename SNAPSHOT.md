@@ -1,4 +1,4 @@
-# L.O.R.E. Rill — snapshot of the Cairns, 2026-12-28 (second export)
+# L.O.R.E. Rill — snapshot of the Cairns, 2026-12-28
 
 A **rill** is a connection between a visitor and a harbour. This folder is one:
 a single place the whole Cairns can be carried to, assembled from what is
@@ -6,8 +6,10 @@ already published rather than from anyone's working tree.
 
 This folder is **not a git repository** and holds no `.git` directory. It is
 content, exported from the published branches of seven GitHub repositories.
-Re-exported 2026-12-28 after Harbour push `2092bb4`, the byte-rule mint and
-Bird's weather.
+Re-exported four times on 2026-12-28 as the Harbour moved — the byte-rule mint,
+Bird's weather, the withdrawal of the local guard's coordinates from published
+text, and a hundred stamps. Every cut is listed under `Packaged` with its digest,
+so a replaced asset reads as a correction rather than as tampering.
 
 ## What is in here
 
@@ -16,15 +18,14 @@ Bird's weather.
 | `lore-cairns` | `https://github.com/hybertius/lore-cairns` | `main` | `3be6b5d1` | 183 | 4.2M |
 | `L.O.R.E-Cairns-Gallery` | `https://github.com/hybertius/L.O.R.E-Cairns-Gallery` | `main` | `505f731f` | 143 | 37M |
 | `L.O.R.E-Cairns-Wiki` | `https://github.com/hybertius/L.O.R.E-Cairns-Wiki` | `main` | `098eb87d` | 124 | 2.1M |
-| `L.O.R.E-Harbour` | `https://github.com/hybertius/L.O.R.E-Harbour` | `main` | `06c616a0` | 145 | 842K |
+| `L.O.R.E-Harbour` | `https://github.com/hybertius/L.O.R.E-Harbour` | `main` | `38d1fd46` | 227 | 1.3M |
 | `Acta-Diurna` | `https://github.com/hybertius/Acta-Diurna` | `master` | `f00a46a2` | 158 | 34M |
 | `Acta-Diurnas` | `https://github.com/hybertius/Acta-Diurnas` | `master` | `0890c33e` | 156 | 34M |
 | `Acta-Three` | `https://github.com/hybertius/Acta-Three` | `master` | `aaa255bb` | 161 | 34M |
 
-1070 files across the seven exports, about 145M, re-exported 2026-12-28 after
-Acta-Three `aaa255b` and Harbour `06c616a`. The repository adds
-`packaging/Lore-Rill.iss`, the three winget manifests under `packaging/winget/`,
-this file, and `.gitignore`.
+1152 files across the seven exports, about 146M, re-exported 2026-12-28 after
+Harbour `38d1fd4`. The repository adds `packaging/Lore-Rill.iss`, the three winget
+manifests under `packaging/winget/`, this file, and `.gitignore`.
 
 ## How it was made
 
@@ -32,8 +33,9 @@ Each branch was fetched from `origin`, then exported with
 `git archive origin/<branch> | tar -x` into the folder above. Nothing was
 copied out of a working tree, so the bundle carries exactly what the world can
 already see — file-for-file parity was checked against
-`git ls-tree -r origin/<branch>` for all seven (183/143/124/145/158/156/161,
-all matching). No working docs (`docs/Coworking Docs/`), no `scratch/`, no keys.
+`git ls-tree -r origin/<branch>` for all seven (183/143/124/227/158/156/161,
+all matching). No working notes — those live in a folder beside the repositories,
+inside no repository at all — no `scratch/`, no keys.
 
 ## Verification, run from this folder alone
 
@@ -41,15 +43,18 @@ The Harbour stack in here was walked offline with the bundle's own
 `tools/harbour-verify.mjs`, trusting only the bundle's
 `harbour-public-keys.json`. No network, no git, no server.
 
-- chain links: **60**, order intact from genesis, head
-  `535096fb34042f635eb0d31352a5735190d719828afc3cc7cf0e8e4aa279bd9b`
-- `verifyStampChain` → **`ok: true`**, count 60
-- ticket files 60, weather files 60 (001–060)
-- readings: **50 ticketFileBytes (011–060)**, **10 canonicalProjection (001–010)**,
+- chain links: **100**, order intact from genesis, head
+  `013a09101d0aaad4` — full head and chain digest below
+- `verifyStampChain` → **`ok: true`**, count 100
+- ticket files 100, weather files 100 (001–100)
+- readings: **90 ticketFileBytes (011–100)**, **10 canonicalProjection (001–010)**,
   0 unmatched — `recognizeTicket` gives 011 → position 11 / `ticketFileBytes`,
   010 → position 10 / `canonicalProjection`
-- chain file sha256 `a302010f013d2309d82ae49bae1bd05f7006327a1cbb63718ce33ed0a4a9e3bc`,
+- chain file sha256 `b0511db8597fd43c0924079854be89bb0f930f28bc45f401e7aa777fb46430a1`,
   byte-identical to the published blob
+- weather corpora are versioned: 60 papers name `bird-weather-10-2026-12-28` and
+  40 name `bird-weather-16-2026-12-28`, each recomputable under the corpus it
+  names, and every one carries the belonging line
 
 ## Note on the digest rule (the old defect, and where it now stands)
 
@@ -76,16 +81,16 @@ state as fresh.
   `packaging/Lore-Rill.iss`. Installs files only to `%APPDATA%\Lore-Rill`,
   per-user, no UAC, no MCP registration, no config edits; uninstall removes only
   what it installed.
-- **sha256:** `68bf379c36948a0cade61846901954018eec62c2c5b2ec33923a188b08f82149`
+- **sha256:** `ba4fd3b4322bfb1dc2e3b6c00371d47787bbe8408b6d2fcc31f33516ff9da495`
 - **Manifest:** the three files under `packaging/winget/` (`Hybertius.Lore-Rill`,
   version `2026.12.28`, `InstallerType: inno`, `Scope: user`). Hand-written because
   `wingetcreate` refuses a non-interactive terminal. `winget validate` reported
   success; `winget install --manifest .` downloaded the release asset, verified the
   hash and installed; the uninstall test removed the whole tree, its directories
   included.
-- **Three cuts of the same version, each for a reason.** The asset has been rebuilt
-  twice after its first upload, and the digests are recorded so nobody mistakes a
-  replacement for tampering:
+- **Five cuts of the same version, each for a reason.** The asset has been rebuilt
+  four times after its first upload. Every superseded digest stays recorded, so a
+  replacement reads as a correction rather than as tampering:
   1. `4e6da97db28b0c7f05c90b029b0b69d166b79d9cfa365354343123bb34d15a63` — first
      build, exported Acta-Three at `91e6f2c7`, whose `AGENTS.md` still described the
      local push guard's internals: its file, its set names, its literal permission
@@ -94,10 +99,23 @@ state as fresh.
      text was withdrawn upstream in Acta-Three `aaa255b`. Shipping it inside a
      distributable installer would have published exactly what had just been
      unpublished, and the catalog would have carried it further.
-  3. `68bf379c36948a0cade61846901954018eec62c2c5b2ec33923a188b08f82149` — current,
-     after Harbour `06c616a` derived the keeper paths in `tools/selftest.mjs` instead
-     of hard-coding them, which took the keeper's machine layout out of a file this
-     dist ships.
+  3. `68bf379c36948a0cade61846901954018eec62c2c5b2ec33923a188b08f82149` — after
+     Harbour `06c616a` derived the keeper paths in `tools/selftest.mjs` instead of
+     hard-coding them, which took the keeper's machine layout out of a file this dist
+     ships.
+  4. not uploaded — a `write-weather --force` run re-derived all hundred papers under
+     the newest corpus, which would have moved 45 of the sixty onto a different
+     sentence. Caught in its own output, restored from git, and the tool fixed so
+     `--force` keeps a paper on the corpus it names. Regression-checked at
+     `tools/test-byte-rule-weather.mjs` W1–W3.
+  5. `ba4fd3b4322bfb1dc2e3b6c00371d47787bbe8408b6d2fcc31f33516ff9da495` — current.
+     Harbour `38d1fd4`: a hundred stamps and a hundred weather papers, the corpora
+     versioned, the belonging line in every wrapper, the walk page corrected for the
+     `node`-not-on-`PATH` case a visitor's machine actually showed, and the local
+     guard's coordinates gone from the documents as well as the front door.
+- **The package is not signed — yet.** That is Sloth's choice, stated in the
+  release text. Windows will prompt on first run because there is no signature and
+  no download history; the prompt is the unsigned state, not tampering.
 - **The package is not signed — yet.** That is Sloth's choice, stated in the
   release text. Windows will prompt on first run because there is no signature and
   no download history; the prompt is the unsigned state, not tampering.

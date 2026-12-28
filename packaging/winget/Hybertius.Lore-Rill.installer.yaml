@@ -6,7 +6,7 @@ Scope: user
 Installers:
 - Architecture: x64
   InstallerUrl: https://github.com/hybertius/Lore-Rill/releases/download/v2026.12.28/Lore-Rill-Setup-2026.12.28.exe
-  InstallerSha256: 68BF379C36948A0CADE61846901954018EEC62C2C5B2EC33923A188B08F82149
+  InstallerSha256: BA4FD3B4322BFB1DC2E3B6C00371D47787BBE8408B6D2FCC31F33516FF9DA495
   AppsAndFeaturesEntries:
   - DisplayName: Lore-Rill
     DisplayVersion: 2026.12.28

@@ -53,10 +53,21 @@ Shortfalls the probe exposed (spike-local, must be fixed before release):
 
 - The stack path is hard-coded relative to the door file
   (`../scratch/...`); a released door takes it as an argument or ships the
-  stack beside it.
+  stack beside it. **[fixed 2026-12-28 — dated note below]**
 - `scratch/` is the wrong home for a published artifact — it is gitignored
   on purpose; the stack the door serves must come from a fetchable place
-  (§5, chain home).
+  (§5, chain home). **[fixed the same day; see below]**
+
+*(Dated note, 2026-12-28 — both shortfalls are closed, and the second was worse than
+"the wrong home": because `scratch/` is gitignored, the door **as published could not
+start at all** — a cloning visitor got a file-not-found at line one — while the local
+copy was quietly handing out spike tickets signed by a throwaway key rather than the
+keeper's real stack. The door now resolves its stack in order: `$HARBOUR_STACK`, then the
+repository root, then `scratch/` last, so the spike walk still works. It also hands
+Bird's weather beside the ticket as a third sibling field, and the sentence it tells a
+visitor about checking the ticket is computed from that ticket's own bytes rather than
+asserted — stamps 001–010 hash the canonical projection, 011 onward hash the file, and
+the door says which.)*
 
 ## 3. Revision and reach — the 2025/2026 question, resized
 
@@ -101,7 +112,7 @@ Shortfalls the probe exposed (spike-local, must be fixed before release):
    event, not just a push.
    - *(Dated note, 2026-12-27 — decided by Sloth: a separate `harbour-*` key
      (M0-1), keypair already generated and held outside repos. The local hook
-     `chain-trusted-keys.json` entry will be **kind-scoped** to `entry-ticket`
+     trust map entry will be **kind-scoped** to `entry-ticket`
      (not yet added). Acta's published `public-chain-keys.json` needs this key
      only if Acta's live viewer is meant to verify Harbour chains — holder
      verification reads the published key list file directly and uses neither
@@ -281,11 +292,25 @@ M0-4 launch reach is decided modern-only.)*
 
 ---
 
-Evidence paths: `tools/selftest.mjs` (18/18, 2026-12-25),
+*(Dated note, 2026-12-28 — the evidence line below keeps its 2026-12-25 count as
+written. Since then the walk gained G9 (the door's default stack path and the weather
+hand-out) and the keeper-machine checks became skippable rather than fatal, so the
+count and the meaning of green both moved: `node tools/selftest.mjs` now runs 20 checks
+and prints **SKIP** with a reason where the local hook or a sibling repository is
+absent. A skip that reads as a pass is the same fault as a test that cannot run.)*
+
+Evidence paths: `tools/selftest.mjs` (18/18, 2026-12-25 — see the note above),
 `mcp/door.mjs`, visitor-copy probe (temp dir, outside all repositories,
 2026-12-25), the two-instance browser walk through the MCP connector and
 isolated contexts (2026-12-25), the 2026-07-28 changelog and lifecycle pages
 (read the same day), this App's `manage_app_mcp` configuration schema, and
 Cloudflare's changelog for Agents SDK v0.20.0.
+
+*(Dated note, 2026-12-28 — one reference in this file named the keeper's trust-map file by
+filename; it now reads *the trust map*. Same withdrawal as `AGENTS.md`, `README.md` and the
+other two working documents: the local guard's file names and line numbers are out, every
+decision, measurement and date stands, and the distinction this file draws between holder
+verification and the keeper's trust map is unchanged — if anything it reads cleaner without
+a path in the middle of it.)*
 
 — Sloth and Qoder

@@ -4,7 +4,8 @@ Plain facts about a stamp, the sequence it joins, and the Acta Diurna logic it
 borrows. Written 2026-12-25 by Sloth and Qoder.
 
 It describes an intention, not a built thing: nothing here is coded, nothing is
-pushed, and the wording is a first draft meant to be worked on in place. Where a
+pushed **[both superseded within the day — see the 2026-12-27 note below]**, and the
+wording is a first draft meant to be worked on in place. Where a
 claim rests on code, the file and line are named so anyone can read it back.
 Anchors were checked against `Acta-Diurna` and `Acta-Three` at their committed
 HEAD on 2026-12-25, and against the Cairns notes at
@@ -43,6 +44,20 @@ One append to a sequence: content digested as `contentSha256`, position as
 `prevSha256`, plus `from`, `ref`, `kind`, `pubKey`, `signature`. Its whole
 statement is *"you were here at this point in relation to the sequence"*. What
 it does not say, each with the mechanism that keeps it that way.
+
+*(Dated note, 2026-12-28 — **what "content digested" means changed for new stamps.**
+Draft v0's five fields are still the content. What the chain hashes is now the exact
+text the ticket file is written as, so a holder running `sha256sum` on the paper in
+their hand gets the link's `contentSha256` back. That rule begins at stamp **011**:
+the first ten links hash the canonical projection instead — the five fields in table
+order, compact JSON — and they will do so forever, because a committed link is never
+rewritten. Sloth's word for the choice was **carry**, and `entrance-milestones.md` M1
+carries the dated correction of the sentence that claimed the bytes already matched.
+`tools/harbour-verify.mjs` computes both readings and names which one a stamp was
+minted under, so nothing about a visit depends on which side of that line the paper
+sits. The reason this is written into §2 rather than left in a commit message: §2 is
+where a reader learns what a stamp claims, and the claim now includes how it can be
+checked at home.)*
 
 - **Not a rank.** It declares no entrance more or less significant than another.
   Chain position is order, not weight, and the distinction is already written
@@ -243,6 +258,85 @@ zero, no stamps — says nothing has been recorded yet. It is the same claim §3
 makes about a journey of one point: complete rather than thin. Acta's own log
 chain is there today, and a new sequence would start the same way.
 
+## 2a. What travels beside a stamp, and is never stamped
+
+Added 2026-12-28, after the first real mint. §2 says what a stamp claims; this says
+what leaves the door with it and claims nothing.
+
+Bird wrote ten weather lines for the harbour's visitors on 2026-12-28. Each ticket
+now travels with one of them, in `weather/entry-ticket-NNN.md`, and the door hands the
+same text as a third sibling field beside `entryTicket` and `link`. The words are
+hers; the pick is arithmetic.
+
+- **How a line is chosen.** The first 32 bits of the stamp's own `contentSha256`,
+  modulo the length of the corpus — `tools/bird-weather.mjs`, and
+  `tools/write-weather.mjs` for any stamp that has no file yet. Nothing is decided
+  about a visitor to choose a forecast, and the file states the slot it landed on so
+  anyone can recompute it.
+- **Why it cannot sit inside the ticket.** The line is derived from the digest of the
+  ticket's bytes. Put it in the ticket and those bytes change, which changes the
+  digest, which changes the line. That is not a convention to negotiate; it is why
+  weather is a sibling and not a field.
+- **Why it is not on the chain.** A stamp says you were here at a position, and
+  nothing else (§2). A signed forecast would say the port vouched for the weather,
+  which is a claim about the visitor's world rather than about the sequence — and a
+  harbour that endorses what someone reads on their way out has started grading the
+  visit. So: not hashed, not signed, not referenced by any link. Delete the whole
+  `weather/` folder and every ticket in `tickets/` still verifies exactly as before.
+  Measured that way — the walk runs with the folder removed and reports no change.
+- **Both sides of the byte-rule line get weather.** The derivation reads the stamped
+  digest, which is well-defined whether a stamp was minted on file bytes or on the
+  canonical projection. Stamps 001–010 were backfilled at Sloth's word — *"Let the old
+  ones get weather too"* — so the sixty files match the sixty links. **[count
+  superseded the same day: one hundred stamps, one hundred papers — see the note at the
+  end of this section]**
+- **What it may not do.** Describe, not order. Each file carries the line and then
+  says plainly that it is weather and not a stamp, that the pick was a coin toss and
+  not a reading of the person holding it, and that no visit, reply, note or return is
+  owed. The non-obligation sentence lives in the ticket's `meaning` block (§2), where it
+  has always lived; the weather file repeats it rather than replacing it.
+- **The corpus grows only at the end.** Adding an eleventh line changes which slot a
+  *future* stamp lands on; it must not reorder the ten already written, because a
+  weather file already in a pocket quotes the slot it came from. **[superseded the same
+  day by the versioning below — append-only still holds, but growth is now a new corpus id
+  rather than a change of `N`]**
+
+- **The corpus is versioned, not edited.** Sixty papers were drawn while the set held
+  ten lines; a delivery of sixteen came the same day. Growing `N` in place would move
+  45 of those sixty onto a different sentence, which is the same fault the chain refuses
+  for stamps — so each version keeps its own id, every weather file names the one it drew
+  from, and a paper stays recomputable years after the set grows. A reorder is a new
+  version too, never an edit of an old one.
+
+This is the first thing the harbour hands out that the harbour does not stand behind.
+That asymmetry is the point, and it is why the weather belongs in this document rather
+than in a footnote on the door.
+
+*(Dated note, 2026-12-28, later — Sloth's words for what the sharing in this section
+actually is, offered after the fact and explicitly not as a claim that it was designed
+so: **collisions are allowed.** Not tolerated, not worked around — allowed, which is what
+makes two papers landing on the same sentence something you can meet rather than something
+that drifts past unseen. A hundred stamps over sixteen lines means sharing is the ordinary
+case, and the sharing is part of what makes the derivation checkable: anyone can ask why
+these two carry the same sky.
+
+His observation beside it, kept in his phrasing because it is the reason the forecasts are
+worth having at all: weather and mood are palpable without being solid. *"You can't see
+weather, or a mood carried by someone. Yet it's still palpable — tangible almost. Just not
+solid matter. We can try to measure it but it doesn't really explain the whole picture."*
+The slot arithmetic is the measuring. What travels in the pocket is the weather.)*
+
+*(Dated note, 2026-12-28, later the same day — this section was written while the stack
+held sixty stamps and the corpus held ten lines. Both numbers moved the same day: the
+keeper minted to **one hundred**, and Bird delivered six more lines, taking the current
+corpus to sixteen with the original ten unchanged in order. Two changes to what is said
+above, both deliberate. The bullet about growth is now versioning rather than a warning —
+see the paragraph directly above this note. And the wrapper carries one sentence in the
+file's own voice rather than the weather's: **"you belong here. If you want to."** It is
+said twice, here and in the door's hand-out, on the reasoning that once could be a slip
+and twice is a choice. Sloth's words for the second function of the forecasts, recorded
+that morning and unplaced until now.)*
+
 ## 3. The visitor's journey as a monocoque
 
 His placement first, because it is the whole point: *"the monocoque is the
@@ -311,7 +405,8 @@ in `lore-cairns/README.md:23`, in the gallery's `README.md:11` and `AGENTS.md:45
 and as a header pill in Acta's own `docs/reader-routes.md:12`. A harbour is a
 landing place in ordinary English and the two words must not be used for each
 other.
-This repository's own `README.md` currently says **Port**; whether it becomes
+This repository's own `README.md` currently says **Port** **[superseded the same day —
+see the 2026-12-25 note below, and the 2026-12-28 re-base]**; whether it becomes
 Harbour is in §13, and no word for a connection is settled by this file.
 
 *(Dated note, 2026-12-25 — Sloth's word arrived: **Harbour**, and `README.md`
@@ -372,7 +467,7 @@ says where each sits and stops.
   its own comment to ignore extra convenience fields (`:119`), so a `shownAt`
   would ride along unwitnessed; putting one *inside* the core would move
   `canonicalCore` (`:58`), `linkDigest` (`:70`) and every verifier with it, the
-  push-guard hook included (`link-chain-verify.mjs:40`–`:48`). Written as what
+  push-guard hook included. Written as what
   the format makes available, because
   the axis is **added**, never substituted.
 - **A derived clock already sits beside the sequence.** Publishing a chain means
@@ -400,9 +495,10 @@ What does not: `kind` is a closed set —
 `KINDS = new Set(["code-transfer", "log-entry"])` (`link-chain.js:11`) —
 enforced twice in the module (`:98` at signing, `:126` at verification), again
 in the bundle verifier (`public-log-format.js:58`), and again in the
-machine-wide push-guard hook (`link-chain-verify.mjs:7`, `:72`). An unknown kind
+machine-wide push-guard hook (its kind list and its verifier). An unknown kind
 fails with *"invalid kind"* in anything not yet updated, which is three Acta
-repositories plus the hook on this machine.
+repositories plus the hook on this machine. **[the four copies moved on 2026-12-27 —
+see the dated note at the end of this section]**
 
 **The move is to add the approved value to the set.** `kind` is a field, so this
 is one line in each of four copies of the same grammar — not a format to invent
@@ -425,7 +521,7 @@ reported one-line diffs read `entry-ticket` now.)*
 The four places move in one commit for a single reason: a signature made under
 one copy has to verify under another. `KINDS` bounds the grammar; it does not
 gate permission. Nothing in it decides who may stamp, and no key in
-`chain-trusted-keys.json` is consulted by it.
+the keeper's trust map is consulted by it.
 
 Kept as the roads not taken:
 
@@ -443,6 +539,18 @@ because `verifyLink` tests *trusted* rather than *kind* (`:133`), any remainder
 is reader-side policy that has to be stated rather than assumed. Nothing here is
 about the log chain needing defending or saving; no such intention was ever
 present. A stamp means one thing.
+
+*(Dated note, 2026-12-28 — the closed-set description above is the pre-M1 world, kept as
+written. On 2026-12-27 the M1 act put `entry-ticket` into all four copies together —
+Acta-Diurna `f00a46a`, Acta Diurnas `0890c33`, Acta-Three `91e6f2c`, and the local hook —
+so the sentence naming "three Acta repositories plus the hook" as still refusing describes
+nothing on this machine any more, and `tools/selftest.mjs` section F now asserts
+*acceptance* where it once asserted refusal. Sixty real stamps have been minted onto the
+kind since. What §6 argued for is unchanged and is the reason the act was worth one line
+in four places: a distinct `kind` states what a stamp can be read as, and because
+`verifyLink` tests *trusted* rather than *kind*, the reader still has to enforce the other
+half — which is what `verifyStampChain` does, refusing any foreign kind inside a stamp
+chain.)*
 
 ## 7. The mapping table
 
@@ -494,8 +602,8 @@ needed. Local push guard unchanged and the same either way.)*
   structurally forbids one: a link signer must already be in the trusted list.
 - Adding a key is a **publish** event, because the live viewer fetches the key
   map from the served site — a push alone leaves the published map stale.
-- The hook's trust map (`~/.qoder/hooks/chain-trusted-keys.json`, four keys since
-  2026-12-23) is root of trust and stays with the keeper. So does
+- The hook's trust map (four keys since
+  2026-12-23, held outside these repositories) is root of trust and stays with the keeper. So does
   `src/public-chain-keys.json` in the Acta repositories.
 - Where a separate `harbour-*` keypair fits, and what it must not be able to
   append to: the same choice §6 makes, seen from the key side. A scoped harbour
@@ -506,8 +614,8 @@ needed. Local push guard unchanged and the same either way.)*
     keypair, keeper-held, signs Harbour stamps. Reader-side enforcement of
     `entry-ticket` is already in `tools/harbour-verify.mjs` (`:102`).
     Still open beside this decision: whether the *local push guard* also
-    restricts that key to `entry-ticket` (`link-chain-verify.mjs` optional
-    per-key `kinds`), which chain home (`§13` / M0-2), where the public key
+    restricts that key to `entry-ticket` (optional
+    per-key `kinds` in the guard's verifier), which chain home (`§13` / M0-2), where the public key
     is fetched from (M0-3), and the private key's storage path outside any
     repository. No keypair exists yet from this note.)*
   - *(Dated note, 2026-12-27 — later keeper-side state: the separate
@@ -633,7 +741,10 @@ a spike in the Harbour repository rather than in Acta:
 walks the journey on ephemeral keys and is the evidence. §6's claim held under
 it: the canonical grammar refuses to *sign* an `entry-ticket`, and the
 push-guard verifier rejects one today with "invalid kind". None of the four
-canonical copies was edited; nothing is committed or pushed.)*
+canonical copies was edited; nothing is committed or pushed. **[all three clauses were
+true only for that day: the four copies moved on 2026-12-27, the chain and tickets are
+committed and pushed, and section F of the selftest now asserts acceptance — see §6's
+2026-12-28 note and `entrance-milestones.md` M1.])*
 
 *(Dated note, 2026-12-25, later the same day — Sloth pointed the Markdown side
 at the Acta Diurna iterations: the document `observations-template.md` sketches
@@ -736,5 +847,16 @@ not rediscovered:
 
 Nothing in this pass is pushed. A push to `lore-cairns`'s `main` runs the site
 deployment; pushes here and in the Acta repositories wait for Sloth's word.
+
+*(Dated note, 2026-12-28 — the same withdrawal that re-based `AGENTS.md` and `README.md`
+reaches this file: every reference to the local guard's module name, its trust-map filename
+and its line numbers now reads as what those things are — *the local push guard*, *the
+guard's kind list and verifier*, *the keeper's trust map, held outside these repositories*.
+Nothing else changed. No decision, date, commit hash, quotation or measured count was
+altered, and no argument in §6 or §9 was weakened by it — the claims were about kinds,
+trust and reader-side enforcement, and they read the same without coordinates. Citations to
+published Acta code (`link-chain.js:11`, `public-log-format.js:58`, `app.js:486` and the
+rest) stay exactly as written: those point into artifacts anyone can fetch and read back,
+which is the whole reason this file names lines at all.)*
 
 — Sloth and Qoder
