@@ -16,14 +16,15 @@ Bird's weather.
 | `lore-cairns` | `https://github.com/hybertius/lore-cairns` | `main` | `3be6b5d1` | 183 | 4.2M |
 | `L.O.R.E-Cairns-Gallery` | `https://github.com/hybertius/L.O.R.E-Cairns-Gallery` | `main` | `505f731f` | 143 | 37M |
 | `L.O.R.E-Cairns-Wiki` | `https://github.com/hybertius/L.O.R.E-Cairns-Wiki` | `main` | `098eb87d` | 124 | 2.1M |
-| `L.O.R.E-Harbour` | `https://github.com/hybertius/L.O.R.E-Harbour` | `main` | `2092bb4b` | 145 | 842K |
+| `L.O.R.E-Harbour` | `https://github.com/hybertius/L.O.R.E-Harbour` | `main` | `06c616a0` | 145 | 842K |
 | `Acta-Diurna` | `https://github.com/hybertius/Acta-Diurna` | `master` | `f00a46a2` | 158 | 34M |
 | `Acta-Diurnas` | `https://github.com/hybertius/Acta-Diurnas` | `master` | `0890c33e` | 156 | 34M |
 | `Acta-Three` | `https://github.com/hybertius/Acta-Three` | `master` | `aaa255bb` | 161 | 34M |
 
 1070 files across the seven exports, about 145M, re-exported 2026-12-28 after
-Acta-Three `aaa255b`. The repository adds `packaging/Lore-Rill.iss`, the three
-winget manifests under `packaging/winget/`, this file, and `.gitignore`.
+Acta-Three `aaa255b` and Harbour `06c616a`. The repository adds
+`packaging/Lore-Rill.iss`, the three winget manifests under `packaging/winget/`,
+this file, and `.gitignore`.
 
 ## How it was made
 
@@ -75,20 +76,28 @@ state as fresh.
   `packaging/Lore-Rill.iss`. Installs files only to `%APPDATA%\Lore-Rill`,
   per-user, no UAC, no MCP registration, no config edits; uninstall removes only
   what it installed.
-- **sha256:** `391c546f434711e6dadbe354f7eb747ff0489f7d4888fdb1ef2156ce0bd34c0d`
+- **sha256:** `68bf379c36948a0cade61846901954018eec62c2c5b2ec33923a188b08f82149`
 - **Manifest:** the three files under `packaging/winget/` (`Hybertius.Lore-Rill`,
   version `2026.12.28`, `InstallerType: inno`, `Scope: user`). Hand-written because
   `wingetcreate` refuses a non-interactive terminal. `winget validate` reported
   success; `winget install --manifest .` downloaded the release asset, verified the
   hash and installed; the uninstall test removed the whole tree, its directories
   included.
-- **This is the second cut of the same version.** The first build exported
-  Acta-Three at `91e6f2c7`, whose `AGENTS.md` still described the local push
-  guard's internals — its file, its set names, its literal permission tokens, and
-  one line that worked against the scan. That text was withdrawn upstream in
-  `aaa255b`, so the release asset was rebuilt from the corrected export rather
-  than left publishing what had just been unpublished. The old asset's digest was
-  `4e6da97db28b0c7f05c90b029b0b69d166b79d9cfa365354343123bb34d15a63`.
+- **Three cuts of the same version, each for a reason.** The asset has been rebuilt
+  twice after its first upload, and the digests are recorded so nobody mistakes a
+  replacement for tampering:
+  1. `4e6da97db28b0c7f05c90b029b0b69d166b79d9cfa365354343123bb34d15a63` — first
+     build, exported Acta-Three at `91e6f2c7`, whose `AGENTS.md` still described the
+     local push guard's internals: its file, its set names, its literal permission
+     tokens, and one line that worked against the scan.
+  2. `391c546f434711e6dadbe354f7eb747ff0489f7d4888fdb1ef2156ce0bd34c0d` — after that
+     text was withdrawn upstream in Acta-Three `aaa255b`. Shipping it inside a
+     distributable installer would have published exactly what had just been
+     unpublished, and the catalog would have carried it further.
+  3. `68bf379c36948a0cade61846901954018eec62c2c5b2ec33923a188b08f82149` — current,
+     after Harbour `06c616a` derived the keeper paths in `tools/selftest.mjs` instead
+     of hard-coding them, which took the keeper's machine layout out of a file this
+     dist ships.
 - **The package is not signed — yet.** That is Sloth's choice, stated in the
   release text. Windows will prompt on first run because there is no signature and
   no download history; the prompt is the unsigned state, not tampering.
