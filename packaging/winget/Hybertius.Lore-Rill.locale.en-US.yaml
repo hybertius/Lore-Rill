@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
 PackageIdentifier: Hybertius.Lore-Rill
-PackageVersion: 2026.12.28
+PackageVersion: 2026.12.29
 PackageLocale: en-US
 Publisher: L.O.R.E. Rill
 PublisherUrl: https://github.com/hybertius/Lore-Rill
@@ -9,6 +9,6 @@ PackageName: Lore-Rill
 PackageUrl: https://github.com/hybertius/Lore-Rill
 License: Unspecified — works included as published
 ShortDescription: L.O.R.E. Rill — the Cairns, its Harbour and the Three Acts, packaged as one dist.
-Description: The Cairns archive, the Gallery, the Wiki, the Harbour (60 entry stamps, Bird's weather beside each), and the Three Acts (Acta-Diurna, Acta-Diurnas, Acta-Three), exported from their published commits on 2026-12-28. Installs files only to %APPDATA%\Lore-Rill; no MCP registration, no config edits.
+Description: The Cairns archive, the Gallery, the Wiki, the Harbour (110 entry-stamps, the last ten Plupp Anchors re-recording the first ten byte-for-byte, Bird's weather beside each), and the Three Acts (Acta-Diurna, Acta-Diurnas, Acta-Three), exported from their published commits on 2026-12-29. Installs files only to %APPDATA%\Lore-Rill; no MCP registration, no config edits.
 ManifestType: defaultLocale
 ManifestVersion: 1.10.0

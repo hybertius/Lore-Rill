@@ -41,6 +41,12 @@ Desktop.ini
 # Local tooling
 .qoder/
 
+# The house register ships with the harbour (2026-12-29): a declared client entry,
+# an entrance that says it is an entrance. The negation keeps it trackable on any
+# machine carrying a machine-wide ignore of the file - the keeper's global
+# gitignore held one until it was removed the same day the decision landed.
+!.mcp.json
+
 # Temporary files
 *.log
 *.tmp

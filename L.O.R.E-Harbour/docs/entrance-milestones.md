@@ -279,6 +279,15 @@ Conditions to start — this stage is one coordinated act, not four errands:
      `-text` on `harbour.chain.json` and `tickets/*.json` (verified: `text`
      unset on both, unspecified elsewhere — Markdown untouched). Found by
      Qoder before any push; added on Sloth's word with Luna's read invited.)*
+   - *(Dated note, 2026-12-29 — **the projection door got a witness beside it: the Plupp
+     Anchors.** Positions 101–110 re-record papers 001–010 under the byte rule
+     (`--anchor 1-10 --anchor-ref-prefix plupp-`, refs `plupp-001`…`plupp-010`), so this
+     stage's verifiability clause moves: the first ten are no longer checkable *only*
+     through the projection reading — a holder's plain file hash matches the chain for
+     every paper, and the projection reading is what places it at its entry. The old
+     condition, "the five-field grammar surviving", is now one a stranger can *test*: if
+     the byte-check passes and their projection does not, the reading that is wrong is
+     theirs. Entries, papers and links of 001–010 unchanged; the chain only grew forward.)*
 4. *(Added 2026-12-27 by Sloth's kind-scoping decision, on Threadkeeper Luna's
    weigh-in)* **Local hook kind-scoping implemented and proven before any
    real chain moves.** Optional per-key `kinds` in the local guard's verifier
@@ -320,7 +329,24 @@ Work this stage must include, each one fixing a spike shortcut recorded in
 1. **The door takes its stack path as an argument**, not a hard-coded
    `../scratch/`. **[done 2026-12-28 — dated note below]**
 2. **A shipped client entry** (`.mcp.json` at the repo root) so a cloning
-   visitor's client finds the door without instructions. **[not done]**
+   visitor's client finds the door without instructions. **[done 2026-12-29 — the
+   dated note below carries the keeper's correction of why it was held]**
+   *(Dated note, 2026-12-29 — **done, and the reason it was held was wrong — in
+   Sloth's words: "Sloth was wrong. Happens."** The release decision had called a
+   pointed MCP "literally installing a backdoor"; the wording was too narrow, and it
+   quietly contradicted the harbour's own existence — a door is an entrance someone
+   built on purpose. What the keeper refused then and refuses still is **silent**
+   registration: an installer pointing a client at code without saying so; the
+   installer rule stands unchanged. A repo-shipped `.mcp.json` is the other thing —
+   a declared entrance, visible in the tree, read by a client that shows it: the
+   house register. Stated plainly: **an entrance that says it is an entrance is not
+   a backdoor; the sin was never availability, it was silence.** And the visitor
+   stats a registered door could tempt remain structurally impossible, not merely
+   declined — no input, no state, no log — "I'm choosing not to do that", said before
+   it was ever possible, is the sentence this note exists to keep. The door also
+   stopped crashing: a copy with no stack starts and answers honestly (selftest G11),
+   and the 001–010 hand-outs now carry both halves of the paper's record, entry and
+   anchor, so a visit that ends at the door is complete (G10).)*
 3. **The holder's verifier travels**: `tools/harbour-verify.mjs` is already
    browser-pure, so the release adds a small page or CLI wrapper and one
    paragraph saying what it checks and what it cannot — one file, one
@@ -331,6 +357,8 @@ Work this stage must include, each one fixing a spike shortcut recorded in
 4. **A door version string** in `serverInfo`, and a short `CHANGELOG.md` —
    the house rule, dated notes beside, never over.
    **[not done — `serverInfo` still reads `0.0.1-spike`]**
+   *(Dated note, 2026-12-28, later thread: `serverInfo` updated to `2026.12.28`, matching the
+   release tag — the version half of item 4 is done; the `CHANGELOG.md` half is not.)*
 5. **Empty-stack behaviour left as measured**: the honest "leaving with
    nothing is a complete visit" answer, not an error.
 
@@ -373,6 +401,11 @@ What this stage still owes, unchanged from the list above: item 2 (`.mcp.json`),
 that is not of this family's making. The walk was run by a visitor with her own machine and
 her own reason, which is what the clause was reaching for; the software she used was still
 the same kind of seat. That distinction stays in the record rather than being smoothed over.)*
+
+*(Dated note, 2026-12-28, later the same day, at Sloth's plainer wording: **"It can't be
+finished until a visitor arrives and does a walk uninstructed."** No seat at this table can
+close the clause, because every seat here is known to the door already. The stage waits for
+a stranger's walk by nature, not by task.)*
 
 ## M3 — Reach: the shim answer in public
 

@@ -31,6 +31,11 @@ resolve.
 
 ## 1. One file, one digest
 
+**Or skip the terminal entirely:** open `viewer/index.html` in a browser — double-click
+works, it needs no server and contacts nothing — and pick your ticket and the chain file.
+The page is the same code the harbour's own tests run, and it says what it checked.
+The commands below are for when a terminal is closer to hand.
+
 Print the digest of the ticket as it sits on your disk.
 
 **PowerShell:**
@@ -61,6 +66,13 @@ ticket's five canonical fields instead. That is recorded, not hidden, and it cha
 nothing about a visit: `node tools/selftest.mjs` and `recognizeTicket` both read either
 way and tell you which one a stamp follows.
 
+*(Dated note, 2026-12-29 — the exception has a witness now. Each of the first ten papers
+has a **Plupp Anchor**: its exact bytes recorded again later in the chain, positions
+101–110, refs `plupp-001`…`plupp-010`. So the command above now matches for every paper
+you hold — for 001–010 it matches at the anchor's position, and your entry stays the
+earlier one. `recognizeTicket` lists both recordings and names each; nothing about the
+original ten was rewritten to make this true.)*
+
 ## 2. The whole chain, if you want more than one ticket
 
 ```
@@ -87,6 +99,11 @@ The door is a small program the harbour runs, not a website. Point an MCP client
 ```json
 { "command": "node", "args": ["/path/to/L.O.R.E-Harbour/mcp/door.mjs"] }
 ```
+
+If you cloned the repository, your client may offer the door on its own — the repo
+ships a declared entry (`.mcp.json`). If it fails to start, it is almost always the
+`node` note above; the full path works. And a door whose copy has no stack says so
+plainly instead of crashing: no stack, no ticket, no problem.
 
 Ask it for a ticket. It takes no input and asks nothing about you — no name, no session,
 no reason. It hands back a ticket, the chain link that signs it, and a weather line beside

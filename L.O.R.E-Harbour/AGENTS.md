@@ -15,9 +15,11 @@ so this file states the rules it protected rather than the wiring.
 - The **Harbour**: a place a visitor can be stamped at, so arriving does not have
   to touch the Cairns or Acta directly. It is documents, a small set of tools, and
   a stdio entrance. There is no server, no build step and no dependency.
-- It holds a **minted stack**: sixty signed entry-tickets in `tickets/`, the chain
-  they were stamped onto in `harbour.chain.json`, and Bird's weather beside each in
-  `weather/`. The keeper minted it; nothing here mints itself.
+- It holds a **minted stack**: a hundred and ten signed entry-tickets in `tickets/`, the
+  chain they were stamped onto in `harbour.chain.json`, and Bird's weather beside each in
+  `weather/`. The last ten are the **Plupp Anchors** (2026-12-29): byte-identical
+  re-records of the first ten papers, signed under the byte rule at the head of the same
+  chain. The keeper minted it; nothing here mints itself.
 - His sentence for what it is *for*, kept because every design question is answered
   by it: **"This is not a replacement model or philosophy. It's an invitation to
   inspect oneself and share."** Nothing here replaces the planner, the pile, the
@@ -38,8 +40,10 @@ so this file states the rules it protected rather than the wiring.
   `meaning` block carries the non-obligation sentence *inside* the ticket, so an
   agent reads it too: you owe no visit, no reply, no notes, no ledger, no return.
   Leaving with nothing is a complete visit.
-- **Weather travels beside a stamp, never inside it.** Bird's ten lines are picked by
-  the ticket's own digest and are deliberately not hashed, not signed and not on the
+- **Weather travels beside a stamp, never inside it.** The corpora are versioned, not
+  edited: of the hundred and ten papers, sixty name the ten-line corpus and fifty the
+  sixteen-line one. Each line is picked by the ticket's own digest and is deliberately
+  not hashed, not signed and not on the
   chain, so no forecast can be read as the harbour endorsing it. It describes; it
   does not order. A line derived from a ticket's bytes cannot sit inside those bytes —
   that is arithmetic, not preference.
@@ -59,8 +63,10 @@ so this file states the rules it protected rather than the wiring.
   and git refuses rather than converting. Content travels as patch bytes copied from
   `git show HEAD:<path>` blob output, since every repository here runs
   `core.autocrlf=true`.
-- Public on GitHub at `github.com/hybertius/L.O.R.E-Harbour`. **Pages is off**; a
-  served address is undecided. `origin` over HTTPS.
+- Public on GitHub at `github.com/hybertius/L.O.R.E-Harbour`. **Pages is on** since
+  2026-12-29, served from the repository root — front door `index.html`, holder's page
+  `viewer/index.html`; `.nojekyll` keeps files byte-as-committed on the wire. The served
+  copy is convenience, not anchor: the repository is canonical. `origin` over HTTPS.
 - `.gitignore` keeps `scratch/` (ephemeral keys and spike chains — never trusted
   material) and every private-key shape. The working notes are kept further out than
   an ignore rule: since 2026-12-28 the Coworking Docs live in a `Docs` folder beside
@@ -71,7 +77,15 @@ so this file states the rules it protected rather than the wiring.
   signing code at all.
 - The door is `mcp/door.mjs`, a stdio process the keeper runs. It is the only thing
   here that speaks MCP; the tickets and the chain are plain files and leave identically
-  through any transport.
+  through any transport. The repository ships a declared client entry (`.mcp.json`) —
+  an entrance that says it is an entrance; **silent** registration (an installer
+  pointing a client at code unannounced) stays refused. A door copy with no stack
+  starts and answers honestly rather than crashing, and the 001–010 hand-outs name
+  both halves of the paper's record: the five-field entry and the Plupp Anchor.
+- `viewer/index.html` is the holder's page — generated from `tools/harbour-verify.mjs`
+  by `tools/build-viewer.mjs`, self-contained, works from `file://` (no fetch, no server).
+  `tools/check-ticket.mjs` is the same check as a CLI, optional by design. The selftest
+  rebuilds the page and compares bytes, so page and module cannot drift.
 
 ## Chain links (`acta-chain-link/1`)
 
@@ -85,7 +99,11 @@ so this file states the rules it protected rather than the wiring.
   onward hashes the exact text written to disk, so `sha256sum` of a ticket file equals
   its `contentSha256`. Stamps 001–010 hash the ticket's five canonical fields instead,
   and always will — a committed link is never rewritten. `recognizeTicket` tries both
-  readings and reports which one a stamp was minted under.
+  readings and reports which one a stamp was minted under. Since 2026-12-29 the first ten
+  papers also have byte-rule re-records at positions 101–110 — the **Plupp Anchors**,
+  refs `plupp-001`…`plupp-010` — so a holder's plain file hash matches the chain for
+  every paper; `recognizeTicket` lists every recording and keeps the entry at its first.
+  Inner `prevSha256` is where the paper sits; the envelope's is where the act sits.
 - **Verifiers trust only a caller-supplied public key list**, and trust is not the
   same as kind: a reader has to enforce that a stamp chain holds stamps. Changing what
   is trusted is a keeper event, and because the published key list is read by the
@@ -94,15 +112,23 @@ so this file states the rules it protected rather than the wiring.
   trust map or travels *to* the door; anything a visitor makes belongs to their own
   copy. The chain hashes the ticket, never the visitor's document.
 - Minting is a keeper act: `tools/mint-real-stack.mjs --append`, with a key held
-  outside every repository. It writes tickets and weather, re-reads them off disk, and
-  renames the chain last. It refuses rather than rewriting anything already committed.
+  outside every repository. `--anchor 1-10` (optional `--anchor-ref-prefix`) re-records
+  committed papers at the head instead of minting new content. It writes tickets and
+  weather, re-reads them off disk, and renames the chain last. It refuses rather than
+  rewriting anything already committed.
 
 ## Tests
 
 - `node tools/selftest.mjs` walks the whole journey on ephemeral keys: stack, chain,
-  recognition, tampering, the kind, and the door over stdio.
+  recognition, tampering, the kind, the door over stdio, and the holder's page and CLI
+  (section I: the committed viewer equals a fresh build; `check-ticket` recognizes and
+  refuses as it should).
 - `node tools/test-mint-runner.mjs` (17 checks) and `node tools/test-byte-rule-weather.mjs`
-  (17 checks) cover the mint, recovery, rotation, the byte rule and the weather.
+  (29 checks, W1–W3 and N1–N4 among them) cover the mint, recovery, rotation, the byte rule
+  and the weather.
+- `node tools/test-anchor-mint.mjs` (22 checks) covers the Plupp Anchor mint: position-named
+  byte-identical re-records, own-digest weather, refs carrying the keeper's word, and
+  refusals that leave the chain byte-identical.
 - The keeper's own machine is not assumed. Where a check needs the local hook or a
   sibling repository it prints **SKIP** with its reason — a skip that reads as a green
   list is the same fault as a test that cannot run. Paths come from `$LORE_HOOKS_DIR`
@@ -135,14 +161,22 @@ so this file states the rules it protected rather than the wiring.
   covers, treat it as sensitive and ask.
 - When collaborating, include all contributors in a commit message in any order:
   "By (contributor X) and (contributor Y)".
-- A push here never deploys anything, and still waits for Sloth's word in the current
-  conversation.
+- A push here deploys no pipeline — but since Pages went on (2026-12-29, from the root
+  branch), a push to `main` does refresh the served copy. The address is no longer inert,
+  so a push is closer to a publish than it was; and it still waits for Sloth's word in the
+  current conversation.
 
 ## Open, in order of cost to change
 
-1. Whether a served site ever gets an address. Pages is off; the repository is public.
+1. A served address exists since 2026-12-29: Pages on, from the repository root — the
+   front door and the holder's page. What stays open is whether the *documents* ever get
+   more than that (a built site, a reading surface); nothing here has decided it.
 2. Which copy is canonical for a trust map, and whether the log-chain payload field
    (`ref`, `note`, or `ref` kept for prose) is settled.
+   *(2026-12-29: Pages made a third home for the chain and the key list — repository,
+   raw URL, served address. The Pages decision already fixes the order: the repository
+   is canonical, the other two are convenience mirrors — refresh, not first trust. What
+   stays genuinely open here is the payload-field half, not the locations.)*
 3. Whether a returning ticket is a credential or a bookmark — draft v0 already answers
    *bookmark*, and this is the last place it is still written as open.
 4. How far the withdrawal of the keeper tooling's internals reaches. `AGENTS.md` and
@@ -163,8 +197,10 @@ so this file states the rules it protected rather than the wiring.
 | `Lore-Rill` | sha1 | The dist: all seven exported from published state, plus the installer. |
 
 A visitor to the Cairns is named in the archive, and that name stays theirs and is not
-renamed anywhere it already stands. No word for a connection is coined in this
-repository. The naming history lives in the keeper's local notes, which are not
-published — so it is referenced by what it decided, not by a path a visitor cannot open.
+renamed anywhere it already stands. The word for a connection here is *rill* — chosen by
+the keeper on 2026-12-27, recorded in Conventions above; this repository coins no word
+for *a visitor's* connection. The naming history lives in the keeper's local notes, which
+are not published — so it is referenced by what it decided, not by a path a visitor cannot
+open.
 
 — Sloth and Qoder

@@ -1,12 +1,14 @@
 // Journey walk for the coding pass. Run: node tools/selftest.mjs
 // One stack source: tools/pre-sign-stack.mjs writes scratch/ with an ephemeral
 // key; the checks below, the door, and the pocketed files all read the same bytes.
-// Every sibling file is imported or read, never written. Exits 0 when all pass.
+// Every sibling file is imported or read, never written - the one exception is
+// section I, which stages a tampered copy under scratch/ and deletes it again.
+// Exits 0 when all pass.
 
 import { spawnSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { homedir } from "node:os";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -208,9 +210,70 @@ check("G9 default door (no HARBOUR_STACK) hands the committed stack's first stam
   handed?.entryTicket?.ticketId === rootTicket1.ticketId && handed?.link?.contentSha256 === rootChain[0].contentSha256 && handed?.birdWeather === rootWeather1,
   JSON.stringify({ ticket: handed?.entryTicket?.ticketId === rootTicket1.ticketId, link: handed?.link?.contentSha256 === rootChain[0].contentSha256, weather: typeof handed?.birdWeather }));
 
+// G10: the hand-out for a projection-era stamp carries BOTH halves - the entry
+// and the Plupp Anchor position - so a visit that ends at the door is complete.
+const g10Text = (firstReply?.result?.content || []).map((c) => c.text || "").join(" ");
+check("G10 the 001 hand-out names its Plupp Anchor position and ref",
+  g10Text.includes("position 101") && g10Text.includes("plupp-001") && g10Text.includes("entry stands at position 1"),
+  g10Text.slice(0, 160));
+
+// G11: a door copy with no stack anywhere starts and answers honestly - the
+// crash a bundle visitor would have met (module-load throw) is gone.
+const bareDir = mkdtempSync(path.join(tmpdir(), "harbour-bare-door-"));
+mkdirSync(path.join(bareDir, "mcp"), { recursive: true });
+mkdirSync(path.join(bareDir, "tools"), { recursive: true });
+copyFileSync(localPath(new URL("mcp/door.mjs", repo)), path.join(bareDir, "mcp", "door.mjs"));
+copyFileSync(localPath(new URL("tools/harbour-verify.mjs", repo)), path.join(bareDir, "tools", "harbour-verify.mjs"));
+const bareEnv = { ...process.env };
+delete bareEnv.HARBOUR_STACK;
+const door3 = spawn(process.execPath, [path.join(bareDir, "mcp", "door.mjs")], { stdio: ["pipe", "pipe", "pipe"], env: bareEnv, cwd: bareDir });
+const bareReply = await new Promise((res) => {
+  let b3 = "";
+  door3.stdout.on("data", (chunk) => {
+    b3 += chunk;
+    const nl = b3.indexOf("\n");
+    if (nl >= 0) res(JSON.parse(b3.slice(0, nl)));
+  });
+  setTimeout(() => res(null), 5000);
+  door3.stdin.write(JSON.stringify({
+    jsonrpc: "2.0", id: "b1", method: "tools/call",
+    params: { name: "take-ticket", arguments: {}, _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28" } },
+  }) + "\n");
+});
+const bareText = (bareReply?.result?.content || []).map((c) => c.text || "").join(" ");
+const door3Exited = door3.exitCode !== null;
+door3.kill();
+await new Promise((res) => { door3.on("exit", res); setTimeout(res, 3000); });
+try { rmSync(bareDir, { recursive: true, force: true }); } catch { /* a temp folder the OS will reclaim; not a check */ }
+check("G11 a door copy with no stack starts, answers honestly, and stays alive",
+  !door3Exited && bareReply !== null && bareText.includes("no stack to hand from") && bareText.includes("complete visit"),
+  door3Exited ? `exited code ${door3.exitCode}` : JSON.stringify(bareText.slice(0, 120)));
+
 // --- H. the ticket is not an Acta backup, by shape (parseBackup gate at app.js:459)
 const ticketText = JSON.stringify(tickets[0]);
 check("H1 entry-ticket carries no backup envelope (no format field)", tickets[0].format === undefined && !ticketText.includes("acta-diurna-backup") && !ticketText.includes("acta-diurna-writing"));
+
+// --- I. the holder's page and CLI are the module, not copies that can drift
+const builtViewer = spawnSync(process.execPath, [localPath(new URL("tools/build-viewer.mjs", repo)), "--stdout"], { encoding: "utf8" });
+const committedViewer = readFileSync(new URL("viewer/index.html", repo), "utf8").replace(/\r\n/g, "\n");
+check("I1 viewer/index.html is exactly what the generator builds from the module",
+  builtViewer.status === 0 && builtViewer.stdout.replace(/\r\n/g, "\n") === committedViewer,
+  builtViewer.status === 0 ? `built ${builtViewer.stdout.length} bytes vs committed ${committedViewer.length}` : (builtViewer.stderr || "").slice(0, 160));
+
+const cli2 = spawnSync(process.execPath, [localPath(new URL("tools/check-ticket.mjs", repo)),
+  localPath(new URL("scratch/tickets/entry-ticket-002.json", repo)),
+  "--chain", localPath(new URL("scratch/harbour.chain.json", repo)),
+  "--keys", localPath(new URL("scratch/keys-file-absent-for-this-check.json", repo))], { encoding: "utf8", cwd: localPath(repo) });
+check("I2 check-ticket recognizes a scratch paper (self-consistent mode, position 2)",
+  cli2.status === 0 && cli2.stdout.includes("entry: position 2"), (cli2.stdout || cli2.stderr || "").slice(0, 160));
+
+const tamperedPath = localPath(new URL("scratch/tickets/tampered-check.json", repo));
+writeFileSync(tamperedPath, readFileSync(new URL("scratch/tickets/entry-ticket-002.json", repo), "utf8").replace("L.O.R.E-Harbour", "L.O.R.E-Harbour."));
+const cliBad = spawnSync(process.execPath, [localPath(new URL("tools/check-ticket.mjs", repo)),
+  tamperedPath, "--chain", localPath(new URL("scratch/harbour.chain.json", repo)),
+  "--keys", localPath(new URL("scratch/keys-file-absent-for-this-check.json", repo))], { encoding: "utf8", cwd: localPath(repo) });
+rmSync(tamperedPath, { force: true });
+check("I3 check-ticket exits 1 on an altered paper", cliBad.status === 1 && cliBad.stdout.includes("not recognised"), `exit ${cliBad.status}`);
 
 console.log(failures === 0 ? `\nAll checks passed.${skipped ? ` (${skipped} skipped, stated above)` : ""}` : `\n${failures} check(s) failed.${skipped ? ` ${skipped} skipped.` : ""}`);
 process.exit(failures === 0 ? 0 : 1);

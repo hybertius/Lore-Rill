@@ -9,7 +9,7 @@
 ;   "%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe" packaging\Lore-Rill.iss
 
 #define MyAppName "Lore-Rill"
-#define MyAppVersion "2026.12.28"
+#define MyAppVersion "2026.12.29"
 #define MyAppPublisher "L.O.R.E. Rill"
 
 [Setup]

@@ -1,14 +1,14 @@
 # yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.10.0.schema.json
 PackageIdentifier: Hybertius.Lore-Rill
-PackageVersion: 2026.12.28
+PackageVersion: 2026.12.29
 InstallerType: inno
 Scope: user
 Installers:
 - Architecture: x64
-  InstallerUrl: https://github.com/hybertius/Lore-Rill/releases/download/v2026.12.28/Lore-Rill-Setup-2026.12.28.exe
-  InstallerSha256: BA4FD3B4322BFB1DC2E3B6C00371D47787BBE8408B6D2FCC31F33516FF9DA495
+  InstallerUrl: https://github.com/hybertius/Lore-Rill/releases/download/v2026.12.29/Lore-Rill-Setup-2026.12.29.exe
+  InstallerSha256: EC9360E8185EEF7865060D38A8B825A4188448D83E593A03DB4E20763CAFF38E
   AppsAndFeaturesEntries:
   - DisplayName: Lore-Rill
-    DisplayVersion: 2026.12.28
+    DisplayVersion: 2026.12.29
 ManifestType: installer
 ManifestVersion: 1.10.0
